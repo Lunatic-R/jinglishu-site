@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>景理枢 | 织理山河，共弈锦绣</title>
+  <meta name="description" content="景理枢，以理、织、弈为核心的 AI 时代认知、创作与行动枢纽。">
+  <link rel="canonical" href="https://jinglishu.cn/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="景理枢 | 织理山河，共弈锦绣">
+  <meta property="og:description" content="从万象中见理，从诸理中织网，从变局中共弈。">
+  <meta property="og:url" content="https://jinglishu.cn/">
+  <style>
+    :root {
+      --ink: #17201c;
+      --muted: #64726b;
+      --paper: #f8f4ea;
+      --paper-deep: #efe5d2;
+      --jade: #1f5f4a;
+      --jade-dark: #123a30;
+      --gold: #b88a3c;
+      --line: rgba(31, 95, 74, 0.18);
+      --white: rgba(255, 255, 255, 0.72);
+      --shadow: 0 24px 70px rgba(18, 58, 48, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(184, 138, 60, 0.18), transparent 32rem),
+        radial-gradient(circle at 80% 8%, rgba(31, 95, 74, 0.16), transparent 28rem),
+        linear-gradient(180deg, var(--paper), #fbfaf5 46%, var(--paper-deep));
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      line-height: 1.75;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(18px);
+      background: rgba(248, 244, 234, 0.78);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--jade-dark);
+    }
+
+    .seal {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(184, 138, 60, 0.58);
+      background: rgba(255, 255, 255, 0.48);
+      color: var(--gold);
+      font-size: 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(184, 138, 60, 0.12);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 14px;
+      font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .nav-links a:hover { color: var(--jade); }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      place-items: center;
+      padding: 88px 20px 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 8% 8% auto auto;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(31, 95, 74, 0.16);
+      border-radius: 42% 58% 48% 52%;
+      transform: rotate(24deg);
+    }
+
+    .hero-inner {
+      width: min(980px, 100%);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--jade);
+      font-size: 14px;
+      letter-spacing: 0.2em;
+      font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 42px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.72;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(64px, 14vw, 152px);
+      line-height: 0.95;
+      letter-spacing: 0.18em;
+      color: var(--jade-dark);
+      text-indent: 0.18em;
+      text-shadow: 0 16px 46px rgba(18, 58, 48, 0.14);
+    }
+
+    .slogan {
+      margin: 34px 0 0;
+      font-size: clamp(25px, 4.5vw, 54px);
+      line-height: 1.32;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+
+    .intro {
+      width: min(760px, 100%);
+      margin: 30px auto 0;
+      color: var(--muted);
+      font-size: 18px;
+      font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .hero-actions {
+      margin-top: 42px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.54);
+      color: var(--jade-dark);
+      font-weight: 600;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .button.primary {
+      background: var(--jade);
+      color: #fffaf0;
+      border-color: transparent;
+      box-shadow: 0 18px 48px rgba(31, 95, 74, 0.24);
+    }
+
+    .button:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+
+    main {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    section { padding: 90px 0; border-top: 1px solid var(--line); }
+
+    .section-title {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .kicker {
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.18;
+      color: var(--jade-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      max-width: 760px;
+      font-size: 18px;
+      font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 36px;
+    }
+
+    .card {
+      position: relative;
+      padding: 30px;
+      min-height: 260px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: attr(data-mark);
+      position: absolute;
+      right: 22px;
+      bottom: -18px;
+      color: rgba(31, 95, 74, 0.07);
+      font-size: 112px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .card h3 {
+      position: relative;
+      margin: 0 0 14px;
+      color: var(--jade-dark);
+      font-size: 30px;
+      letter-spacing: 0.08em;
+    }
+
+    .card p {
+      position: relative;
+      margin: 0;
+      color: var(--muted);
+      font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .agents {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 36px;
+    }
+
+    .agent {
+      min-height: 176px;
+      padding: 20px 16px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.55);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .agent strong {
+      color: var(--jade-dark);
+      font-size: 20px;
+      letter-spacing: 0.06em;
+    }
+
+    .agent span {
+      color: var(--muted);
+      font-size: 14px;
+      font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .feature {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: stretch;
+      margin-top: 36px;
+    }
+
+    .feature-panel {
+      padding: 34px;
+      border-radius: 30px;
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(31, 95, 74, 0.96), rgba(18, 58, 48, 0.96));
+      color: #fffaf0;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-panel h3 {
+      margin: 0 0 18px;
+      font-size: 34px;
+      letter-spacing: 0.05em;
+    }
+
+    .feature-panel p {
+      margin: 0;
+      color: rgba(255, 250, 240, 0.76);
+      font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .feature-list { display: grid; gap: 14px; }
+
+    .feature-item {
+      padding: 22px 24px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.58);
+      font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .feature-item strong { color: var(--jade-dark); }
+
+    .manifesto {
+      padding: 44px;
+      border-radius: 34px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .manifesto blockquote {
+      margin: 0;
+      color: var(--jade-dark);
+      font-size: clamp(24px, 4vw, 42px);
+      line-height: 1.55;
+      letter-spacing: 0.05em;
+    }
+
+    details {
+      margin-top: 28px;
+      font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    }
+
+    summary { cursor: pointer; color: var(--jade); font-weight: 700; }
+
+    .full-text {
+      margin-top: 24px;
+      color: var(--muted);
+      columns: 2 360px;
+      column-gap: 44px;
+    }
+
+    .full-text p { break-inside: avoid; margin: 0 0 1em; }
+
+    .footer {
+      padding: 56px 20px 70px;
+      text-align: center;
+      color: var(--muted);
+      font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .footer strong { color: var(--jade-dark); }
+
+    @media (max-width: 900px) {
+      .nav { min-height: 64px; }
+      .nav-links { display: none; }
+      .cards, .feature { grid-template-columns: 1fr; }
+      .agents { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      section { padding: 68px 0; }
+    }
+
+    @media (max-width: 560px) {
+      h1 { letter-spacing: 0.08em; text-indent: 0.08em; }
+      .hero { padding-top: 68px; }
+      .intro, .lead { font-size: 16px; }
+      .card, .feature-panel, .manifesto { padding: 24px; }
+      .agents { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="景理枢首页"><span class="seal">枢</span><span>景理枢</span></a>
+      <div class="nav-links">
+        <a href="#dao">理织弈</a>
+        <a href="#agents">七士</a>
+        <a href="#seed">初舟</a>
+        <a href="#manifesto">宣言</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="eyebrow">AI 时代的认知与创作枢纽</div>
+      <h1>景理枢</h1>
+      <p class="slogan">织理山河，共弈锦绣。</p>
+      <p class="intro">从万象中见理，从诸理中织网，从变局中共弈。景理枢以生态为根，以 AI 为器，以软件为舟，以人心为灯，尝试建立一个面向复杂世界的理解、生成与行动系统。</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#manifesto">读宣言</a>
+        <a class="button" href="#dao">见三部</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="dao">
+      <div class="section-title">
+        <div class="kicker">The Three Ways</div>
+        <h2>理、织、弈</h2>
+        <p class="lead">理，是从万象中抽取结构；织，是将分散之理生成系统；弈，是在复杂局势中择路、布局、成事。</p>
+      </div>
+      <div class="cards">
+        <article class="card" data-mark="理"><h3>理部</h3><p>观象、析理、建模、归纳、校验。理部为景理枢之目与脑，追问万象背后的结构与脉络。</p></article>
+        <article class="card" data-mark="织"><h3>织部</h3><p>生成、编排、创造、构建、转译。织部为景理枢之手与机，使知识、工具、图像、代码与经验成形。</p></article>
+        <article class="card" data-mark="弈"><h3>弈部</h3><p>策略、行动、合作、传播、推进。弈部为景理枢之足与势，在不确定中入局而开新局。</p></article>
+      </div>
+    </section>
+
+    <section id="agents">
+      <div class="section-title">
+        <div class="kicker">Seven Kinds of Agents</div>
+        <h2>七类士</h2>
+        <p class="lead">景理枢之 Agent，称为“士”。士者，非仆役，非工具，乃受命而行、据理而作、入局而成事者。</p>
+      </div>
+      <div class="agents">
+        <div class="agent"><strong>理士</strong><span>解析、归纳、建模，追问此中之理何在。</span></div>
+        <div class="agent"><strong>织士</strong><span>写作、绘图、编程、成片，使理成形。</span></div>
+        <div class="agent"><strong>弈士</strong><span>规划、判断、推动、应变，令棋子落入现实。</span></div>
+        <div class="agent"><strong>织理士</strong><span>将已明之理织成体系、方法与可复用流程。</span></div>
+        <div class="agent"><strong>理弈士</strong><span>将规律、趋势与局势判断转化为策略。</span></div>
+        <div class="agent"><strong>织弈士</strong><span>将作品、工具与产品推向真实场景。</span></div>
+        <div class="agent"><strong>织理弈士</strong><span>总枢之士，统合理、织、弈三能。</span></div>
+      </div>
+    </section>
+
+    <section id="seed">
+      <div class="section-title">
+        <div class="kicker">The First Boat</div>
+        <h2>第一枚现实种子</h2>
+        <p class="lead">景理枢不从虚处起，而从已成之物生根。</p>
+      </div>
+      <div class="feature">
+        <div class="feature-panel"><h3>山海万相 BestiApeture</h3><p>出于生态学之土，借 AI 编程之器，面向红外相机监测之需，得专业领域认可，并有望进入专利与行业应用之路。</p></div>
+        <div class="feature-list">
+          <div class="feature-item"><strong>理部之象：</strong>以红外相机监测与生态数据明生命之理。</div>
+          <div class="feature-item"><strong>织部之象：</strong>以 AI 编程织成可用软件与工作流。</div>
+          <div class="feature-item"><strong>弈部之象：</strong>以专家认可、专利申请与行业落地推进现实之局。</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="manifesto">
+      <div class="section-title">
+        <div class="kicker">Manifesto</div>
+        <h2>景理枢宣言</h2>
+      </div>
+      <div class="manifesto">
+        <blockquote>我们愿观其景，明其理，织其网，入其局。<br>我们所求者，是通。我们所行者，是织。我们所入者，是局。我们所愿者，是锦绣。</blockquote>
+        <details>
+          <summary>展开初版纲领摘录</summary>
+          <div class="full-text">
+            <p>天地有景，万象纷呈；万象之下，必有其理。人立其间，观山河之势，察生命之纹，辨技术之变，通人心之微，若能得其理，方能知其所由；若能织其理，方能成其系统；若能弈其势，方能入局而开新局。</p>
+            <p>景者，万象也。理者，脉络也。枢者，中轴也。景理枢，不止观景，不止论理，而在于以理为枢，联通万象，转动山河。</p>
+            <p>我们所处之世，科学与玄学分途，物理与心理分科，技术与自然分野，知识与行动分裂。然世界本非割裂，山川、生命、机器、人心、制度、命运，皆在同一张大网之中相互牵动。</p>
+            <p>AI 为新器，Agent 为新士，软件为新舟，数据为新土，画布为新场。凡可助人明理、织理、弈局者，皆可入景理枢之器列。</p>
+            <p>MiniMax Hub 可为织部老巢。因其所长，在多模态创作，在图像、视频、音频、文本、画布、素材与 Agent 协作之间织成链路。它不是单一工具，而像一间可调度诸士的创作工坊。</p>
+            <p>故以此为号：织理山河，共弈锦绣。此为景理枢之初愿。此为景理枢之初纲。此为一舟将启之时，向山河、向时代、向未来所立之言。</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>jinglishu.cn</strong> · 此站初启，万象待织。</p>
+  </footer>
+</body>
+</html>
